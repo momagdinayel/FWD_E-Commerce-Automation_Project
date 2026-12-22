@@ -5,6 +5,9 @@ import io.cucumber.java.en.When;
 import org.example.Pages.P11_SliderPage;
 import org.testng.Assert;
 
+import static org.example.StepDefinition.Hooks.waitFor;
+import static org.openqa.selenium.support.ui.ExpectedConditions.*;
+
 public class D11_SliderStepDef {
     P11_SliderPage slider=new P11_SliderPage();
 
@@ -12,9 +15,10 @@ public class D11_SliderStepDef {
     public void click_slider_one() throws InterruptedException {
         slider.butn_one().click();
         slider.butn_one().click();
+        // the slide change is a CSS animation with no DOM state to wait on, so this pause stays
         Thread.sleep(2000);
         slider.slider_one().click();
-        Thread.sleep(3000);
+        waitFor(urlContains("/nokia-lumia-1020"));
     }
 
     @And("should navigated to the slider_product_one page")
@@ -26,8 +30,10 @@ public class D11_SliderStepDef {
     public void click_slider_two() throws InterruptedException {
         slider.butn_two().click();
         slider.butn_two().click();
+        // the slide change is a CSS animation with no DOM state to wait on, so this pause stays
         Thread.sleep(2000);
         slider.slider_two().click();
+        waitFor(urlContains("/iphone-6"));
     }
 
     @And("should navigated to the slider_product_two page")

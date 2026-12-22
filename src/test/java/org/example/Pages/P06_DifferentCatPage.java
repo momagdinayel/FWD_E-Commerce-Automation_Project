@@ -4,16 +4,17 @@ import org.example.StepDefinition.Hooks;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class P06_DifferentCatPage {
 
-    public WebElement computersthensoftware() throws InterruptedException {
+    public WebElement computersthensoftware() {
         By comp= By.xpath("//ul[@class=\"top-menu notmobile\"]//li//a[@href=\"/computers\"]");
         WebElement computers=Hooks.driver.findElement(comp);
         Actions action = new Actions(Hooks.driver);
         action.moveToElement(computers).build().perform();
-        Thread.sleep(1000);
         By soft=By.xpath("//ul[@class=\"sublist first-level\"]//li//a[@href=\"/software\"]");
+        Hooks.waitFor(ExpectedConditions.visibilityOfElementLocated(soft));
         WebElement software=Hooks.driver.findElement(soft);
         action.moveToElement(software).click().build().perform();
         return software;

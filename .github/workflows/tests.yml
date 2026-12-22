@@ -1,0 +1,50 @@
+name: Build and dry run
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1" # weekly, catches dependency or step-definition breakage
+
+# demo.nopcommerce.com sits behind a Cloudflare bot challenge that blocks automated browsers,
+# so CI cannot run the live scenarios. It checks what it honestly can instead:
+#   1. the project compiles against the current dependencies
+#   2. a Cucumber dry run, which fails if any Gherkin step has no matching step definition
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Compile
+        run: mvn -B -q -DskipTests test-compile
+
+      - name: Cucumber dry run (every step must have a definition)
+        run: mvn -B test -Dcucumber.execution.dry-run=true
+
+      - name: Fail the job if any scenario failed
+        # surefire runs with testFailureIgnore=true, so check the report explicitly
+        run: |
+          f=target/surefire-reports/TEST-org.example.Runner.Runner.xml
+          test -f "$f" || { echo "::error::$f not found"; exit 1; }
+          grep -q 'failures="0"' "$f" && grep -q 'errors="0"' "$f" \
+            || { echo "::error::Dry run found undefined or broken steps - see the test-reports artifact"; exit 1; }
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            target/cucumberReports/
+            target/surefire-reports/
+          retention-days: 14

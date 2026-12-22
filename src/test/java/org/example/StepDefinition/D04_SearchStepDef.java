@@ -7,7 +7,7 @@ import org.example.Pages.P04_Search;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 import java.util.ArrayList;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 import static org.openqa.selenium.Keys.ENTER;
 
 public class D04_SearchStepDef {
@@ -22,7 +22,7 @@ public class D04_SearchStepDef {
     public void user_enter_the_name_of_product(String searchname){
         search.searchfield().sendKeys(searchname);
         search.searchbtn().sendKeys(ENTER);
-        Hooks.driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        Hooks.driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
     }
 
     @Then("user find the product and relative products")
@@ -55,7 +55,7 @@ public class D04_SearchStepDef {
         }
         System.out.println(resultproducts);
         search.founded().click();
-        Hooks.driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        Hooks.driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
         String actual=Hooks.driver.findElement(By.cssSelector("div[class=\"sku\"] span[class=\"value\"]")).getText();
         Assert.assertTrue(actual.contains(found),"Right product founded");
     }
