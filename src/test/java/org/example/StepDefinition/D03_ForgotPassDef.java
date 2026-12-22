@@ -7,6 +7,9 @@ import org.example.Pages.P03_ForgotPassPage;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 
+import static org.example.StepDefinition.Hooks.waitFor;
+import static org.openqa.selenium.support.ui.ExpectedConditions.*;
+
 public class D03_ForgotPassDef {
     P03_ForgotPassPage forget=new P03_ForgotPassPage();
 
@@ -17,10 +20,10 @@ public class D03_ForgotPassDef {
     }
 
     @And("user click on forgot password")
-    public void user_click_on_forgot_password() throws InterruptedException {
-        Thread.sleep(4000);
+    public void user_click_on_forgot_password() {
+        waitFor(elementToBeClickable(By.cssSelector("a[href=\"/passwordrecovery\"]")));
         forget.forgotPassBtn().click();
-        Thread.sleep(4000);
+        waitFor(visibilityOfElementLocated(By.cssSelector("input[class=\"email\"]")));
     }
 
     @And("^user enter his \"(.*)\"$")
@@ -29,9 +32,9 @@ public class D03_ForgotPassDef {
     }
 
     @And("user click on recovery")
-    public void user_click_on_recovery() throws InterruptedException {
+    public void user_click_on_recovery() {
         forget.recoverbtn().click();
-        Thread.sleep(5000);
+        waitFor(visibilityOfElementLocated(By.cssSelector("p[class=\"content\"]")));
     }
 
     @Then("email is sent to the user")

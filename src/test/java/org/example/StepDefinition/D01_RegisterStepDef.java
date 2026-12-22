@@ -9,6 +9,9 @@ import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
 import org.testng.asserts.SoftAssert;
 
+import static org.example.StepDefinition.Hooks.waitFor;
+import static org.openqa.selenium.support.ui.ExpectedConditions.*;
+
 public class D01_RegisterStepDef {
 
     P01_RegisterPage register=new P01_RegisterPage();
@@ -26,12 +29,12 @@ public class D01_RegisterStepDef {
     }
 
     @When("^user fills gender\"(.*)\" fname\"(.*)\" lname\"(.*)\" day\"(.*)\" month\"(.*)\" year\"(.*)\" email\"(.*)\" valid data$")
-    public void user_fills_personal_valid_data(String gender,String fname,String lname,String day,String month,String year,String email) throws InterruptedException {
-        Thread.sleep(1000);
+    public void user_fills_personal_valid_data(String gender,String fname,String lname,String day,String month,String year,String email) {
+        waitFor(visibilityOfElementLocated(By.cssSelector("input[id^=\"FirstName\"]")));
         register.gendertype(gender).click();
         register.first_name().sendKeys(fname);
         register.last_name().sendKeys(lname);
-        Thread.sleep(1000);
+        waitFor(presenceOfElementLocated(By.name("DateOfBirthDay")));
         Select selectedday =new Select(register.day());
         selectedday.selectByVisibleText(day);
         Select selectedmonth =new Select(register.month());
@@ -48,9 +51,9 @@ public class D01_RegisterStepDef {
     }
 
     @And("user clicks register button")
-    public void user_clicks_register_button() throws InterruptedException {
+    public void user_clicks_register_button() {
         register.registerBtn().click();
-        Thread.sleep(3000);
+        waitFor(visibilityOfElementLocated(By.cssSelector("div[class=\"result\"]")));
     }
 
     @Then("success message is displayed")
